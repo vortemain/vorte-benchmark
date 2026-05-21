@@ -135,12 +135,6 @@ run_vorte() {
     local port=8000
     local base_url="http://127.0.0.1:${port}"
 
-    log "Ensuring vorte-framework source is available..."
-    if [ ! -d "${VORTE_FRAMEWORK_PATH}" ]; then
-        log "  Cloning vorte-framework from git@github.com:vortemain/vorte-framework.git ..."
-        git clone --depth 1 git@github.com:vortemain/vorte-framework.git "${VORTE_FRAMEWORK_PATH}"
-    fi
-
     log "Building Vorte container..."
     docker build -t benchmark-vorte \
         -f "${PROJECT_DIR}/frameworks/vorte/Dockerfile" \

@@ -70,16 +70,10 @@ jobs:
           echo "wrk version: $(wrk --version 2>&1 || echo 'not found')"
           echo "docker version: $(docker --version)"
 
-      - name: Clone vorte-framework source
+      - name: Verify Docker
         run: |
-          VORTE_SRC="${GITHUB_WORKSPACE}/vorte-framework"
-          if [ -d "${VORTE_SRC}" ]; then
-            echo "vorte-framework already cloned at ${VORTE_SRC}"
-          else
-            echo "Cloning vorte-framework from git@github.com:vortemain/vorte-framework.git ..."
-            git clone --depth 1 git@github.com:vortemain/vorte-framework.git "${VORTE_SRC}"
-          fi
-          echo "VORTE_FRAMEWORK_PATH=${VORTE_SRC}" >> "$GITHUB_ENV"
+          docker info
+          docker --version
 
       - name: Clean previous results
         run: |
