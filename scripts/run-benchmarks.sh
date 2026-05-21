@@ -80,11 +80,11 @@ run_wrk_test() {
     local endpoint="$4"
     local output_file="${RAW_DIR}/${framework}_${endpoint}.txt"
 
-    log "  Warming up ${label} (${WRK_WARMUP_DURATION}s)..."
-    wrk -t${WRK_THREADS} -c${WRK_CONNECTIONS} -d${WRK_WARMUP_DURATION}s "${url}" > /dev/null 2>&1 || true
+    log "  Warming up ${label} (${WRK_WARMUP_DURATION})..."
+    wrk -t${WRK_THREADS} -c${WRK_CONNECTIONS} -d${WRK_WARMUP_DURATION} "${url}" > /dev/null 2>&1 || true
 
-    log "  Running load test ${label} (${WRK_TEST_DURATION}s, ${WRK_THREADS} threads, ${WRK_CONNECTIONS} connections)..."
-    wrk -t${WRK_THREADS} -c${WRK_CONNECTIONS} -d${WRK_TEST_DURATION}s \
+    log "  Running load test ${label} (${WRK_TEST_DURATION}, ${WRK_THREADS} threads, ${WRK_CONNECTIONS} connections)..."
+    wrk -t${WRK_THREADS} -c${WRK_CONNECTIONS} -d${WRK_TEST_DURATION} \
         --latency "${url}" > "${output_file}" 2>&1
 
     log "  Raw results saved to ${output_file}"
@@ -116,12 +116,12 @@ run_post_test() {
     local tmp_body="/tmp/bench_serialize_payload.json"
     echo -n "${payload}" > "${tmp_body}"
 
-    log "  Warming up ${label} (${WRK_WARMUP_DURATION}s)..."
-    wrk -t${WRK_THREADS} -c${WRK_CONNECTIONS} -d${WRK_WARMUP_DURATION}s \
+    log "  Warming up ${label} (${WRK_WARMUP_DURATION})..."
+    wrk -t${WRK_THREADS} -c${WRK_CONNECTIONS} -d${WRK_WARMUP_DURATION} \
         -s "${SCRIPT_DIR}/wrk-post.lua" "${url}" > /dev/null 2>&1 || true
 
     log "  Running POST load test ${label}..."
-    wrk -t${WRK_THREADS} -c${WRK_CONNECTIONS} -d${WRK_TEST_DURATION}s \
+    wrk -t${WRK_THREADS} -c${WRK_CONNECTIONS} -d${WRK_TEST_DURATION} \
         -s "${SCRIPT_DIR}/wrk-post.lua" --latency "${url}" > "${output_file}" 2>&1
 
     rm -f "${tmp_body}"
